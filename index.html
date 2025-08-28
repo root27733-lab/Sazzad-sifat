@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sazzad – Portfolio</title>
+  <meta name="description" content="Personal portfolio website for Your Name: projects, skills, and contact." />
+  <meta name="color-scheme" content="light dark" />
+  <meta property="og:title" content="Your Name – Portfolio" />
+  <meta property="og:description" content="Projects, skills, and ways to contact me." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="preview.jpg" />
+  <link rel="icon" href="favicon.ico" />
+  <style>
+    /* ====== Design tokens ====== */
+    :root {
+      --bg: #0b0c10;
+      --panel: #12141a;
+      --text: #e8eaf0;
+      --muted: #a5acbe;
+      --brand: #7c5cff;  /* accent */
+      --brand-2: #21d4fd; /* gradient helper */
+      --ring: rgba(124, 92, 255, .5);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 16px;
+      --maxw: 1100px;
+    }
+
+    @media (prefers-color-scheme: light) {
+      :root:not(.dark) {
+        --bg: #f8fafc;
+        --panel: #ffffff;
+        --text: #0f172a;
+        --muted: #475569;
+        --shadow: 0 6px 24px rgba(2, 6, 23, .08);
+      }
+    }
+
+    :root.dark { color-scheme: dark; }
+
+    /* ====== Base ====== */
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 800px at 80% -10%, rgba(124,92,255,.15), transparent 70%),
+                  radial-gradient(800px 600px at -10% 20%, rgba(33,212,253,.15), transparent 60%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container { width: min(100% - 2rem, var(--maxw)); margin-inline: auto; }
+    .btn {
+      display: inline-flex; align-items: center; gap: .6rem;
+      padding: .8rem 1.1rem; border-radius: 999px; font-weight: 600;
+      border: 1px solid color-mix(in oklab, var(--brand) 30%, transparent);
+      background: linear-gradient(135deg, color-mix(in oklab, var(--brand) 18%, transparent), color-mix(in oklab, var(--brand-2) 10%, transparent));
+      box-shadow: 0 2px 10px rgba(0,0,0,.2);
+      transition: transform .15s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(0,0,0,.25); }
+    .btn.ghost { background: transparent; border-color: color-mix(in oklab, var(--text) 15%, transparent); }
+
+    /* ====== Header ====== */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: saturate(180%) blur(10px);
+      background: color-mix(in oklab, var(--bg) 70%, transparent);
+      border-bottom: 1px solid color-mix(in oklab, var(--text) 8%, transparent);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between; padding: .8rem 0;
+    }
+    .brand { display: flex; align-items: center; gap: .6rem; font-weight: 800; letter-spacing: .2px; }
+    .brand .logo { width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, var(--brand), var(--brand-2)); box-shadow: var(--shadow); }
+
+    .navlinks { display: flex; gap: 1.2rem; align-items: center; }
+    .navlinks a { padding: .4rem .8rem; border-radius: 10px; color: var(--muted); font-weight: 600; }
+    .navlinks a:hover { background: color-mix(in oklab, var(--text) 8%, transparent); color: var(--text); }
+
+    .theme-toggle, .menu-btn { border: 0; background: transparent; color: var(--text); cursor: pointer; padding: .4rem; border-radius: 10px; }
+    .theme-toggle:hover, .menu-btn:hover { background: color-mix(in oklab, var(--text) 8%, transparent); }
+
+    .mobile { display: none; }
+    @media (max-width: 800px) {
+      .desktop { display: none; }
+      .mobile { display: inline-flex; }
+      .drawer {
+        position: fixed; inset: 0 0 auto 0; top: 64px; background: var(--panel); border-top: 1px solid color-mix(in oklab, var(--text) 10%, transparent);
+        transform: translateY(-110%); transition: transform .25s ease; box-shadow: var(--shadow);
+      }
+      .drawer.open { transform: translateY(0); }
+      .drawer .navlinks { padding: .8rem; flex-direction: column; align-items: stretch; }
+      .drawer .navlinks a { padding: .8rem; }
+    }
+
+    /* ====== Sections ====== */
+    section { padding: 4.5rem 0; }
+    .card {
+      background: linear-gradient(180deg, color-mix(in oklab, var(--panel) 92%, transparent), color-mix(in oklab, var(--panel) 100%, transparent));
+      border: 1px solid color-mix(in oklab, var(--text) 8%, transparent);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .grid { display: grid; gap: 1.2rem; }
+    .grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+    @media (max-width: 900px) { .grid.cols-3 { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 640px) { .grid.cols-3, .grid.cols-2 { grid-template-columns: 1fr; } }
+
+    .kicker { color: var(--brand); font-weight: 800; letter-spacing: .12em; text-transform: uppercase; font-size: .8rem; }
+    h1 { font-size: clamp(2rem, 4vw + 1rem, 3.8rem); line-height: 1.1; margin: 0 0 1rem; }
+    h2 { font-size: clamp(1.4rem, 2vw + .8rem, 2.2rem); margin: 0 0 .6rem; }
+    p.lead { font-size: 1.15rem; color: var(--muted); }
+
+    /* Hero */
+    .hero { display: grid; grid-template-columns: 1.2fr .8fr; gap: 2rem; align-items: center; }
+    .hero .actions { display: flex; gap: .8rem; flex-wrap: wrap; margin-top: 1.2rem; }
+    .headshot { width: 220px; aspect-ratio: 1; border-radius: 24px; background: linear-gradient(135deg, var(--brand), var(--brand-2)); padding: 6px; box-shadow: var(--shadow); }
+    .headshot img { width: 100%; height: 100%; object-fit: cover; border-radius: 20px; display: block; }
+    @media (max-width: 900px) { .hero { grid-template-columns: 1fr; text-align: center; justify-items: center; } .hero .actions { justify-content: center; } }
+
+    /* About */
+    .about .card { padding: 1.2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .about .stat { padding: 1rem; border-radius: 14px; background: color-mix(in oklab, var(--text) 6%, transparent); text-align: center; }
+    .about .stat b { font-size: 1.4rem; }
+    @media (max-width: 800px) { .about .card { grid-template-columns: 1fr; } }
+
+    /* Skills */
+    .skills .item { padding: 1rem; border-radius: 14px; border: 1px solid color-mix(in oklab, var(--text) 8%, transparent); background: color-mix(in oklab, var(--panel) 80%, transparent); display: flex; align-items: center; gap: .8rem; }
+
+    /* Projects */
+    .project { display: grid; grid-template-columns: 1fr; }
+    .project .thumb { border-radius: 14px; overflow: hidden; border: 1px solid color-mix(in oklab, var(--text) 8%, transparent); }
+    .project .meta { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: .6rem; }
+    .chip { padding: .35rem .6rem; border-radius: 999px; border: 1px solid color-mix(in oklab, var(--text) 12%, transparent); font-size: .85rem; color: var(--muted); }
+
+    /* Timeline */
+    .timeline { position: relative; margin-top: 1rem; }
+    .timeline::before { content: ""; position: absolute; left: 10px; top: 0; bottom: 0; width: 2px; background: color-mix(in oklab, var(--text) 12%, transparent); }
+    .timeline-item { position: relative; padding-left: 2.2rem; margin: 1.2rem 0; }
+    .timeline-item::marker { content: none; }
+    .timeline-bullet { position: absolute; left: 2px; top: .3rem; width: 16px; height: 16px; border-radius: 999px; background: linear-gradient(135deg, var(--brand), var(--brand-2)); box-shadow: 0 0 0 3px color-mix(in oklab, var(--bg) 85%, transparent); }
+
+    /* Contact */
+    form { display: grid; gap: .8rem; }
+    input, textarea { width: 100%; padding: .9rem 1rem; border-radius: 12px; border: 1px solid color-mix(in oklab, var(--text) 14%, transparent); background: color-mix(in oklab, var(--panel) 88%, transparent); color: var(--text); }
+    input:focus, textarea:focus { outline: 2px solid var(--ring); border-color: transparent; }
+    textarea { min-height: 140px; resize: vertical; }
+
+    /* Footer */
+    footer { padding: 2rem 0 3rem; color: var(--muted); text-align: center; }
+    .socials { display: flex; gap: .6rem; justify-content: center; margin-top: .6rem; }
+    .iconbtn { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 10px; border: 1px solid color-mix(in oklab, var(--text) 10%, transparent); }
+    .iconbtn:hover { background: color-mix(in oklab, var(--text) 8%, transparent); }
+
+    /* Reveal animations */
+    .reveal { opacity: 0; transform: translateY(12px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.show { opacity: 1; transform: translateY(0); }
+  </style>
+  <script>
+    // ====== Theme toggle (persist to localStorage) ======
+    (function initTheme(){
+      const saved = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) document.documentElement.classList.add('dark');
+    })();
+  </script>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand"><span class="logo" aria-hidden="true"></span> <a href="#home">Sazzad Sifat</a></div>
+      <nav class="desktop navlinks">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+        <button class="theme-toggle" id="themeBtn" aria-label="Toggle theme">🌓</button>
+      </nav>
+      <div class="mobile">
+        <button class="theme-toggle" id="themeBtn2" aria-label="Toggle theme">🌓</button>
+        <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+      </div>
+    </div>
+    <div class="drawer" id="drawer">
+      <nav class="navlinks container">
+        <a href="#about" data-close>About</a>
+        <a href="#skills" data-close>Skills</a>
+        <a href="#projects" data-close>Projects</a>
+        <a href="#experience" data-close>Experience</a>
+        <a href="#contact" data-close>Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home" class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <span class="kicker">Hello, I’m</span>
+        <h1>sifat</h1>
+        <p class="lead">I’m a <b>Front‑End Designer</b> Back-End Developer And IT Support Engineer </p>
+        <div class="actions">
+          <a class="btn" href="resume.pdf" download>⬇️ Download Resume</a>
+          <a class="btn ghost" href="#projects">See Projects</a>
+        </div>
+      </div>
+      <div class="headshot card">
+        <!-- Replace with your photo -->
+        <img src="sifat.png" alt="Your headshot" loading="lazy" />
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="about reveal">
+      <div class="card">
+        <div>
+          <h2>About me</h2>
+          <p>I care about performant UI, thoughtful micro‑interactions, and shipping features that move the needle. Previously at <b>Company</b>, I led the redesign of the onboarding flow used by 500k+ users.</p>
+          <p>When I’m not coding, you’ll find me sketching interfaces, reading sci‑fi, or hiking.</p>
+        </div>
+        <div class="grid cols-2">
+          <div class="stat"><b>5+</b><br/>Years experience</div>
+          <div class="stat"><b>25</b><br/>Projects shipped</div>
+          <div class="stat"><b>~95%</b><br/>Lighthouse perf</div>
+          <div class="stat"><b>Remote</b><br/>Available</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="reveal">
+      <h2>Skills</h2>
+      <div class="grid cols-3">
+        <div class="item">💡 HTML, Accessibility (a11y)</div>
+        <div class="item">🎨 CSS, Tailwind, Sass</div>
+        <div class="item">⚡ JavaScript, TypeScript</div>
+        <div class="item">🧩 React, Next.js</div>
+        <div class="item">🔧 Node.js, APIs</div>
+        <div class="item">🧪 Jest, Playwright</div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="reveal">
+      <h2>Projects</h2>
+      <div class="grid cols-3">
+        <article class="project card" aria-labelledby="p1-title">
+          <img class="thumb" src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800&auto=format&fit=crop" alt="Project screenshot" loading="lazy" />
+          <div style="padding: 1rem;">
+            <h3 id="p1-title">Project One</h3>
+            <p class="muted">A dashboard for tracking personal finances with category insights and budget alerts.</p>
+            <div class="meta">
+              <span class="chip">React</span><span class="chip">D3</span><span class="chip">Netlify</span>
+            </div>
+            <div class="actions" style="margin-top:.8rem">
+              <a class="btn" href="#" target="_blank" rel="noopener">Live</a>
+              <a class="btn ghost" href="#" target="_blank" rel="noopener">Source</a>
+            </div>
+          </div>
+        </article>
+        <article class="project card" aria-labelledby="p2-title">
+          <img class="thumb" src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=800&auto=format&fit=crop" alt="Project screenshot" loading="lazy" />
+          <div style="padding: 1rem;">
+            <h3 id="p2-title">Project Two</h3>
+            <p class="muted">A habit tracker with streaks, reminders, and friendly nudges to keep you on track.</p>
+            <div class="meta">
+              <span class="chip">Next.js</span><span class="chip">Prisma</span><span class="chip">Vercel</span>
+            </div>
+            <div class="actions" style="margin-top:.8rem">
+              <a class="btn" href="#" target="_blank" rel="noopener">Live</a>
+              <a class="btn ghost" href="#" target="_blank" rel="noopener">Source</a>
+            </div>
+          </div>
+        </article>
+        <article class="project card" aria-labelledby="p3-title">
+          <img class="thumb" src="https://images.unsplash.com/photo-1551281044-8a95a4b87b66?q=80&w=800&auto=format&fit=crop" alt="Project screenshot" loading="lazy" />
+          <div style="padding: 1rem;">
+            <h3 id="p3-title">Project Three</h3>
+            <p class="muted">A minimalist notes app with tags, quick find, and offline support.</p>
+            <div class="meta">
+              <span class="chip">Svelte</span><span class="chip">PWA</span><span class="chip">GitHub Pages</span>
+            </div>
+            <div class="actions" style="margin-top:.8rem">
+              <a class="btn" href="#" target="_blank" rel="noopener">Live</a>
+              <a class="btn ghost" href="#" target="_blank" rel="noopener">Source</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="reveal">
+      <h2>Experience</h2>
+      <ol class="timeline" aria-label="Experience timeline">
+        <li class="timeline-item">
+          <span class="timeline-bullet" aria-hidden="true"></span>
+          <b>Senior Front‑End Engineer</b> · Company A · 2023—Present
+          <div class="muted">Led design system migration, cutting bundle size by 28% and improving dev velocity.</div>
+        </li>
+        <li class="timeline-item">
+          <span class="timeline-bullet" aria-hidden="true"></span>
+          <b>Front‑End Engineer</b> · Startup B · 2021—2023
+          <div class="muted">Built growth experiments that increased activation by 14% MoM.</div>
+        </li>
+        <li class="timeline-item">
+          <span class="timeline-bullet" aria-hidden="true"></span>
+          <b>Junior Developer</b> · Studio C · 2019—2021
+          <div class="muted">Shipped marketing sites and microsites for global campaigns.</div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="reveal">
+      <h2>Contact</h2>
+      <p class="lead">Want to collaborate or just say hi? Drop me a line—I'll get back to you soon.</p>
+      <!-- For static hosting, use mailto OR Formspree (replace {your-id}) -->
+      <!-- Option A: mailto fallback below (handled in JS) -->
+      <!-- Option B: <form action="https://formspree.io/f/{your-id}" method="POST"> -->
+      <form id="contactForm">
+        <input name="name" placeholder="Your name" required />
+        <input type="email" name="email" placeholder="Email address" required />
+        <textarea name="message" placeholder="Your message" required></textarea>
+        <div class="actions">
+          <button class="btn" type="submit">Send message</button>
+          <button class="btn ghost" type="reset">Reset</button>
+        </div>
+        <small id="formNote" class="muted"></small>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>© <span id="year"></span> Design by Sazzad Sifat</div>
+      <div class="socials" aria-label="Social links">
+        <a class="iconbtn" href="https://github.com/yourname" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58 0-.29-.01-1.05-.02-2.06-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.35-1.76-1.35-1.76-1.1-.75.08-.74.08-.74 1.21.08 1.84 1.25 1.84 1.25 1.08 1.85 2.83 1.32 3.52 1.01.11-.79.42-1.32.76-1.62-2.66-.3-5.46-1.33-5.46-5.9 0-1.3.47-2.36 1.24-3.19-.13-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.22A11.5 11.5 0 0 1 12 6.84c1.02.01 2.05.14 3.01.41 2.29-1.54 3.29-1.22 3.29-1.22.66 1.65.25 2.87.12 3.17.77.83 1.24 1.9 1.24 3.19 0 4.58-2.8 5.6-5.48 5.9.43.37.81 1.1.81 2.22 0 1.6-.02 2.88-.02 3.27 0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg>
+        </a>
+        <a class="iconbtn" href="https://www.linkedin.com/in/yourname" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.4c0-1.29-.02-2.95-1.8-2.95-1.8 0-2.07 1.41-2.07 2.86v5.49H9.48V9h3.41v1.56h.05c.47-.89 1.64-1.83 3.37-1.83 3.6 0 4.27 2.37 4.27 5.45v6.27zM5.34 7.44a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+        </a>
+        <a class="iconbtn" href="mailto:you@example.com" aria-label="Email" title="Email">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5L4 8V6l8 5 8-5v2Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ====== Mobile menu ======
+    const menuBtn = document.getElementById('menuBtn');
+    const drawer = document.getElementById('drawer');
+    menuBtn?.addEventListener('click', () => drawer.classList.toggle('open'));
+    drawer?.querySelectorAll('[data-close]')?.forEach(a => a.addEventListener('click', () => drawer.classList.remove('open')));
+
+    // ====== Theme toggle events ======
+    function toggleTheme(){ document.documentElement.classList.toggle('dark'); localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light'); }
+    document.getElementById('themeBtn')?.addEventListener('click', toggleTheme);
+    document.getElementById('themeBtn2')?.addEventListener('click', toggleTheme);
+
+    // ====== Smooth reveal on scroll ======
+    const io = new IntersectionObserver((entries)=>{
+      for (const e of entries) if (e.isIntersecting) e.target.classList.add('show');
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // ====== Contact form (mailto fallback) ======
+    const form = document.getElementById('contactForm');
+    const note = document.getElementById('formNote');
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const name = fd.get('name');
+      const email = fd.get('email');
+      const message = fd.get('message');
+      // If you're using Formspree or similar, remove the JS below and rely on action="..." method="POST".
+      const mailto = `mailto:you@example.com?subject=${encodeURIComponent('Website message from ' + name)}&body=${encodeURIComponent(message + '\n\nFrom: ' + name + ' <' + email + '>')}`;
+      window.location.href = mailto;
+      note.textContent = 'Your mail app should have opened. If not, email me at you@example.com';
+      form.reset();
+    });
+
+    // ====== Year ======
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
